@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria de Fotos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <h1>Visita de Estudo</h1>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="galeria.html">Galeria</a>
+                <a href="sobre.html">Sobre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="gallery container">
+            <h2>Galeria de Fotos</h2>
+            <div class="photo-grid">
+                <img src="fotos/6a3fc607-67d2-4cba-947b-2c46462f5cab.JPG" alt="Foto 1" class="gallery-thumb" data-index="0">
+                <img src="fotos/48b4f073-51ff-487e-b8a7-d0f371b7bbe6.JPG" alt="Foto 2" class="gallery-thumb" data-index="1">
+                <img src="fotos/c7b909f4-a842-491b-a857-0bcd7d7b875a.JPG" alt="Foto 3" class="gallery-thumb" data-index="2">
+                <img src="fotos/ff0b6276-adf2-44a8-8c79-6d1bf6d26413.JPG" alt="Foto 4" class="gallery-thumb" data-index="3">
+                <img src="fotos/IMG_0870.jpg" alt="Foto 5" class="gallery-thumb" data-index="4">
+            </div>
+        </section>
+    </main>
+
+    <div class="image-modal" id="imageModal" aria-hidden="true">
+        <button class="modal-close" id="modalClose" aria-label="Fechar">×</button>
+        <button class="modal-arrow modal-prev" id="modalPrev" aria-label="Imagem anterior">‹</button>
+        <img id="modalImage" src="" alt="Imagem ampliada">
+        <button class="modal-arrow modal-next" id="modalNext" aria-label="Próxima imagem">›</button>
+    </div>
+
+    <script>
+        const modal = document.getElementById('imageModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalClose = document.getElementById('modalClose');
+        const modalPrev = document.getElementById('modalPrev');
+        const modalNext = document.getElementById('modalNext');
+        const galleryThumbs = Array.from(document.querySelectorAll('.gallery-thumb'));
+        let currentIndex = 0;
+
+        function updateModal(index) {
+            const image = galleryThumbs[index];
+            modalImage.src = image.src;
+            currentIndex = index;
+        }
+
+        function openModal(index) {
+            updateModal(index);
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeModal() {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            modalImage.src = '';
+        }
+
+        function showPrevious() {
+            const nextIndex = (currentIndex - 1 + galleryThumbs.length) % galleryThumbs.length;
+            updateModal(nextIndex);
+        }
+
+        function showNext() {
+            const nextIndex = (currentIndex + 1) % galleryThumbs.length;
+            updateModal(nextIndex);
+        }
+
+        galleryThumbs.forEach((thumb, index) => {
+            thumb.addEventListener('click', () => openModal(index));
+            thumb.style.cursor = 'pointer';
+        });
+
+        modalClose.addEventListener('click', closeModal);
+        modalPrev.addEventListener('click', showPrevious);
+        modalNext.addEventListener('click', showNext);
+
+        modal.addEventListener('click', event => {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', event => {
+            if (!modal.classList.contains('open')) return;
+            if (event.key === 'Escape') closeModal();
+            if (event.key === 'ArrowLeft') showPrevious();
+            if (event.key === 'ArrowRight') showNext();
+        });
+    </script>
+</body>
+</html>
